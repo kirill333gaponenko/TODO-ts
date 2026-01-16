@@ -1,5 +1,5 @@
 import './App.css';
-import {useState} from "react";
+import {useCallback, useState} from "react";
 import Task from "./components/Task.tsx";
 
 const App = () => {
@@ -7,17 +7,17 @@ const App = () => {
 
     console.log(`App rendered`)
 
-    const deleteTask = (index: number) => {
+    const deleteTask =  useCallback((index: number) => {
         const newTasks = [...tasks];
         newTasks.splice(index, 1);
         setTasks(newTasks);
-    }
+    },[tasks]);
 
-    const ediTask = (index: number, text: string) => {
+    const ediTask = useCallback((index: number, text: string) => {
         const newTasks = [...tasks];
         newTasks[index] = text;
         setTasks(newTasks);
-    }
+    },[tasks])
 
     const addTask = () => {
         setTasks([...tasks, 'New task']);
